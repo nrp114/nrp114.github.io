@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getThoughts } from '../../lib/thoughts.js';
+
+export async function getStaticPaths() {
+	const thoughts = await getThoughts();
+	return thoughts.map((thought) => ({ params: { slug: thought.slug }, props: { thought } }));
+}
+
+const { thought } = Astro.props;
+const { Content } = await render(thought.entry);
+---
+
+<Base title={thought.title} description={thought.title}>
+	<article>
+		<header class="post-header">
+			<h1>{thought.title}</h1>
+			<p class="post-date">
+				<time datetime={thought.isoDate}>{thought.longDate}</time>
+				{thought.draft && <span class="draft-tag">Draft, not published</span>}
+			</p>
+		</header>
+
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+
+	<p class="back"><a href="/">← All thoughts</a></p>
+</Base>

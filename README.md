@@ -1,19 +1,44 @@
 # nrp114.github.io
 
-Personal site, built with [Astro](https://astro.build) and hosted on GitHub Pages at <https://nrp114.github.io>.
+A dated list of things I'm thinking about. Built with [Astro](https://astro.build), hosted on GitHub Pages at <https://nrp114.github.io>.
 
-## Change what the site says
+## Add a thought
 
-All the text on the home page lives in `src/data/profile.js`: name, tagline, about paragraphs, projects, and links. Edit it, commit, and push to `main`. The site redeploys by itself in about a minute.
+Create a Markdown file in `src/content/thoughts`, named with the date and a short name:
+
+```md
+<!-- src/content/thoughts/2026-12-14-on-latency.md -->
+---
+title: On latency
+---
+
+Whatever you are thinking about.
+```
+
+- The date in the file name is the date shown in the list.
+- The rest of the name becomes the address: `/thoughts/on-latency/`.
+- Add `draft: true` under the title to keep it out of the published site.
+- For images, use a folder (`2026-12-14-on-latency/index.md`) and put the images beside `index.md`.
+
+Commit and push to `main`, and the site redeploys by itself in about a minute.
 
 ## Work on it locally
 
 ```sh
 npm install      # once
-npm run dev      # live preview at http://localhost:4321
+npm run dev      # live preview at http://localhost:4321, drafts included
 npm run build    # production build into dist/
-npm run preview  # serve the production build
 ```
+
+## Where things are
+
+| Path                     | What it holds                               |
+| ------------------------ | ------------------------------------------- |
+| `src/content/thoughts/`  | The thoughts, as Markdown                   |
+| `src/data/profile.js`    | Name, intro line, LinkedIn address          |
+| `src/styles/global.css`  | The whole design: Gruvbox Dark colors, type, spacing |
+| `src/layouts/Base.astro` | Page shell: head tags, header, footer       |
+| `src/pages/`             | The list page, the thought page, and the 404 |
 
 ## How it deploys
 

@@ -1,30 +1,12 @@
-// Everything shown on the home page comes from this file.
-// Edit it, commit, and push to main: the site redeploys by itself.
+// Site-wide settings. Thoughts themselves live in src/content/thoughts.
 
 export const profile = {
-	// Shown in the header, the browser tab, and the footer.
-	name: 'nrp114',
+	// Shown in the header and the browser tab.
+	name: 'Nisarg Patel',
 
-	// One line under your name.
-	tagline: 'Building things and writing them down.',
+	// One line above the list on the home page. Leave empty to hide it.
+	intro: "Things I'm wondering about and thinking through.",
 
-	// Each string is one paragraph in the About section.
-	about: [
-		'This site is brand new. A proper introduction is on the way.',
-	],
-
-	// Leave the list empty to hide the Projects section.
-	projects: [
-		{
-			title: 'This website',
-			description: 'A small static site built with Astro and hosted for free on GitHub Pages.',
-			href: 'https://github.com/nrp114/nrp114.github.io',
-			tags: ['Astro', 'GitHub Pages'],
-		},
-	],
-
-	// Leave the list empty to hide the Elsewhere section.
-	links: [
-		{ label: 'GitHub', href: 'https://github.com/nrp114' },
-	],
+	// Icon link in the footer. Leave empty to hide it.
+	linkedin: 'https://www.linkedin.com/in/nisarg-r-patel/',
 };
