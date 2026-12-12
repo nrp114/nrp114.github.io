@@ -1,0 +1,119 @@
+---
+import { profile } from '../data/profile.js';
+
+const { title = profile.name, description = profile.tagline } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonical} />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<div class="page">
+			<slot />
+			<footer>
+				<p>© {new Date().getFullYear()} {profile.name}</p>
+			</footer>
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		color-scheme: light dark;
+		--bg: #fbfaf7;
+		--text: #1c1b19;
+		--muted: #6b6861;
+		--line: #e4e1d9;
+		--accent: #0f6b5c;
+		--card: #ffffff;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #141413;
+			--text: #ecebe6;
+			--muted: #a09d95;
+			--line: #2d2c29;
+			--accent: #5fd0b9;
+			--card: #1c1c1a;
+		}
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--text);
+		font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		font-size: 1.0625rem;
+		line-height: 1.65;
+	}
+
+	.page {
+		max-width: 42rem;
+		margin: 0 auto;
+		padding: clamp(3rem, 10vw, 7rem) 1.5rem 3rem;
+	}
+
+	a {
+		color: var(--accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	a:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	h1,
+	h2,
+	h3 {
+		line-height: 1.2;
+		margin: 0;
+	}
+
+	p {
+		margin: 0 0 1rem;
+	}
+
+	footer {
+		margin-top: 5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	footer p {
+		margin: 0;
+	}
+</style>
