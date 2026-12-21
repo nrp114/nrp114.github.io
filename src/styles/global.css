@@ -227,6 +227,16 @@ p {
 	text-decoration-color: currentColor;
 }
 
+/* A picture never hangs down into the next section. */
+.prose {
+	display: flow-root;
+}
+
+.prose h2,
+.prose h3 {
+	clear: both;
+}
+
 .prose h2 {
 	margin: 2.75rem 0 0.85rem;
 	font-size: 1.4rem;
@@ -268,12 +278,24 @@ p {
 	margin-bottom: 0;
 }
 
+/* Pictures sit on the right and the text flows around them. */
 .prose img {
 	display: block;
-	max-width: 100%;
+	float: right;
+	clear: right;
+	width: min(40%, 19rem);
 	height: auto;
-	margin: 2rem 0;
+	margin: 0.4rem 0 1rem 1.75rem;
 	border-radius: 6px;
+}
+
+/* On a phone there is no room beside a picture, so it takes the full width. */
+@media (max-width: 34rem) {
+	.prose img {
+		float: none;
+		width: 100%;
+		margin: 1.5rem 0;
+	}
 }
 
 .prose hr {

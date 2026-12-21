@@ -19,6 +19,7 @@ Whatever you are thinking about.
 - The rest of the name becomes the address: `/thoughts/on-latency/`.
 - Add `draft: true` under the title to keep it out of the published site.
 - For images, use a folder (`2026-12-14-on-latency/index.md`) and put the images beside `index.md`.
+- A picture sits on the right with the text flowing around it (full width on a phone). Put its line just above the paragraph it should sit beside.
 
 Commit and push to `main`, and the site redeploys by itself in about a minute.
 
