@@ -5,7 +5,7 @@ export const profile = {
 	name: 'Nisarg Patel',
 
 	// One line above the list on the home page. Leave empty to hide it.
-	intro: "Things I'm wondering about and thinking through.",
+	intro: "My way of expressing what I'm up to and what I think about.",
 
 	// Icon link in the footer. Leave empty to hide it.
 	linkedin: 'https://www.linkedin.com/in/nisarg-r-patel/',
